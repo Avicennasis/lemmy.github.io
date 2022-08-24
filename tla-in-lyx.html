@@ -94,25 +94,25 @@
 
             
             <p>Create a wrapper script for tla2tex.TeX (part of tlatools), put it onto $PATH and name it tla2tex.sh:</p>
-<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre> 1
- 2
- 3
- 4
- 5
- 6
- 7
- 8
- 9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19</pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
 
 <span class="nv">OUTPUT</span><span class="o">=</span><span class="nv">$1</span>
 <span class="nv">INPUT</span><span class="o">=</span><span class="nv">$2</span>
@@ -149,12 +149,12 @@ cat <span class="si">${</span><span class="nv">OUTPUT</span><span class="p">%.*<
 
 
 <p>Also create two new LyX "Converters" under Tools &gt; Preferences &gt; File Handling &gt; Converters:</p>
-<div class="highlight"><pre><span></span>From/To: LaTeX (plain) -&gt; LaTeX (tla2tex)
-Converter: tla2tex.sh $$o $$i
+<div class="highlight"><pre><span></span><span class="n">From</span><span class="o">/</span><span class="n">To</span><span class="o">:</span> <span class="n">LaTeX</span> <span class="p">(</span><span class="n">plain</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LaTeX</span> <span class="p">(</span><span class="n">tla2tex</span><span class="p">)</span>
+<span class="n">Converter</span><span class="o">:</span> <span class="n">tla2tex</span><span class="p">.</span><span class="n">sh</span> <span class="err">$$</span><span class="n">o</span> <span class="err">$$</span><span class="n">i</span>
 
-From/To: LaTeX (tla2tex) -&gt; PDF (tla2tex)
-Converter: pdflatex $$i
-Extra flag: latex=pdflatex
+<span class="n">From</span><span class="o">/</span><span class="n">To</span><span class="o">:</span> <span class="n">LaTeX</span> <span class="p">(</span><span class="n">tla2tex</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PDF</span> <span class="p">(</span><span class="n">tla2tex</span><span class="p">)</span>
+<span class="n">Converter</span><span class="o">:</span> <span class="n">pdflatex</span> <span class="err">$$</span><span class="n">i</span>
+<span class="n">Extra</span> <span class="n">flag</span><span class="o">:</span> <span class="n">latex</span><span class="o">=</span><span class="n">pdflatex</span>
 </pre></div>
 
 
@@ -162,75 +162,76 @@ Extra flag: latex=pdflatex
 inside LyX's <a href="https://wiki.lyx.org/FAQ/ERT"><img alt="\ERT" src="https://wiki.lyx.org/FAQ/ERT"></a> within a "tla" or "pcal"
 environment provided the document's LaTeX preamble declares a \usepackage{tlatex} as explained in the 
 <a href="https://github.com/tlaplus/tlaplus/blob/master/tlatools/src/tla2tex/texinfo.txt"><img alt="tla2tex help" src="https://github.com/tlaplus/tlaplus/blob/master/tlatools/src/tla2tex/texinfo.txt"></a> and be exported via File &gt; Export &gt; PDF (tla2tex):</p>
-<div class="highlight"><pre><span></span>\begin{tla}
-(***********************************************)
-(* A standard definition of spec.              *)
-(***********************************************)
-Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
-\end{tla}
+<div class="highlight"><pre><span></span><span class="err">\</span><span class="k">begin</span><span class="err">{</span><span class="n">tla</span><span class="err">}</span><span class="w"></span>
+<span class="p">(</span><span class="o">***********************************************</span><span class="p">)</span><span class="w"></span>
+<span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">standard</span><span class="w"> </span><span class="n">definition</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">spec</span><span class="p">.</span><span class="w">              </span><span class="o">*</span><span class="p">)</span><span class="w"></span>
+<span class="p">(</span><span class="o">***********************************************</span><span class="p">)</span><span class="w"></span>
+<span class="n">Spec</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Init</span><span class="w"> </span><span class="o">/</span><span class="err">\</span><span class="w"> </span><span class="err">[]</span><span class="o">[</span><span class="n">Next</span><span class="o">]</span><span class="n">_vars</span><span class="w"> </span><span class="o">/</span><span class="err">\</span><span class="w"> </span><span class="n">WF_vars</span><span class="p">(</span><span class="k">Next</span><span class="p">)</span><span class="w"></span>
+<span class="err">\</span><span class="k">end</span><span class="err">{</span><span class="n">tla</span><span class="err">}</span><span class="w"></span>
 </pre></div>
 
 
 <p>Ideally, the excerpts were sourced from the .tla file directly so that one wouldn't need to copy&amp;paste
-parts of a specification into the .tex document. Someone might want to look into This. The <a href="https://www.ctan.org/pkg/catchfilebetweentags"><img alt="catchfilebetweentags" src="https://www.ctan.org/pkg/catchfilebetweentags"></a> packages seems to be a viable candidate.</p>
+parts of a specification into the .tex document. Someone might want to look into This. The <a href="https://www.ctan.org/pkg/catchfilebetweentags">![catchfilebetweentags]
+(https://www.ctan.org/pkg/catchfilebetweentags)</a> packages seems to be a viable candidate.</p>
 <hr>
 <p>An incompatibility with the algorithm2e package surfaced that screws up \ref pointing to a \label whichis attached to a section/subsection.
 If secnumdepth is set to be lower than the label'ed section/subsection, the \ref fails to show the number of the parent secton if
 interleaved with a TLA+/PlusCal algorithm. Instead, it shows the last line number of the interleaved algorithm. If anybody cares
 about it, the .tex below reproduces it.</p>
-<div class="highlight"><pre><span></span><span class="x">\batchmode</span>
-<span class="x">\makeatletter</span>
-<span class="x">\def\input@path</span><span class="cp">{{</span><span class="o">/</span><span class="nv">home</span><span class="o">/</span><span class="nv">foobar</span><span class="o">/</span><span class="cp">}}</span><span class="x"></span>
-<span class="x">\makeatother</span>
-<span class="x">\documentclass[english]{scrreprt}</span>
-<span class="x">\usepackage[T1]{fontenc}</span>
-<span class="x">\usepackage[utf8]{inputenc}</span>
-<span class="x">\setcounter{secnumdepth}{1}</span>
-<span class="x">\setcounter{tocdepth}{1}</span>
-<span class="x">\usepackage{algorithm2e}</span>
+<div class="highlight"><pre><span></span><span class="err">\</span><span class="n">batchmode</span><span class="w"></span>
+<span class="err">\</span><span class="n">makeatletter</span><span class="w"></span>
+<span class="err">\</span><span class="n">def</span><span class="err">\</span><span class="k">input</span><span class="nv">@path</span><span class="err">{{</span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">foobar</span><span class="o">/</span><span class="err">}}</span><span class="w"></span>
+<span class="err">\</span><span class="n">makeatother</span><span class="w"></span>
+<span class="err">\</span><span class="n">documentclass</span><span class="o">[</span><span class="n">english</span><span class="o">]</span><span class="err">{</span><span class="n">scrreprt</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="n">usepackage</span><span class="o">[</span><span class="n">T1</span><span class="o">]</span><span class="err">{</span><span class="n">fontenc</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="n">usepackage</span><span class="o">[</span><span class="n">utf8</span><span class="o">]</span><span class="err">{</span><span class="n">inputenc</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="n">setcounter</span><span class="err">{</span><span class="n">secnumdepth</span><span class="err">}{</span><span class="mi">1</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="n">setcounter</span><span class="err">{</span><span class="n">tocdepth</span><span class="err">}{</span><span class="mi">1</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="n">usepackage</span><span class="err">{</span><span class="n">algorithm2e</span><span class="err">}</span><span class="w"></span>
 
-<span class="x">\makeatletter</span>
-<span class="x">\usepackage{tlatex}</span>
-<span class="x">\RestyleAlgo{ruled}</span>
-<span class="x">\LinesNumbered</span>
+<span class="err">\</span><span class="n">makeatletter</span><span class="w"></span>
+<span class="err">\</span><span class="n">usepackage</span><span class="err">{</span><span class="n">tlatex</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="n">RestyleAlgo</span><span class="err">{</span><span class="n">ruled</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="n">LinesNumbered</span><span class="w"></span>
 
-<span class="x">\makeatother</span>
+<span class="err">\</span><span class="n">makeatother</span><span class="w"></span>
 
-<span class="x">\usepackage{babel}</span>
-<span class="x">\begin{document}</span>
+<span class="err">\</span><span class="n">usepackage</span><span class="err">{</span><span class="n">babel</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="k">begin</span><span class="err">{</span><span class="n">document</span><span class="err">}</span><span class="w"></span>
 
-<span class="x">\chapter{Chap}</span>
+<span class="err">\</span><span class="n">chapter</span><span class="err">{</span><span class="n">Chap</span><span class="err">}</span><span class="w"></span>
 
-<span class="x">\section{Sec}</span>
+<span class="err">\</span><span class="k">section</span><span class="err">{</span><span class="n">Sec</span><span class="err">}</span><span class="w"></span>
 
-<span class="x">\begin{algorithm}</span>
-<span class="x">\begin{tla}</span>
-<span class="x">Line</span>
-<span class="x">Line</span>
-<span class="x">Line</span>
-<span class="x">\end{tla}</span>
-<span class="x">\begin{tlatex}</span>
-<span class="x">\@x{ Line}%</span>
-<span class="x">\@x{ Line}%</span>
-<span class="x">\@x{ Line}%</span>
-<span class="x">\end{tlatex}</span>
-<span class="x">\centering{}\caption{caption}</span>
-<span class="x">\end{algorithm}</span>
+<span class="err">\</span><span class="k">begin</span><span class="err">{</span><span class="n">algorithm</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="k">begin</span><span class="err">{</span><span class="n">tla</span><span class="err">}</span><span class="w"></span>
+<span class="n">Line</span><span class="w"></span>
+<span class="n">Line</span><span class="w"></span>
+<span class="n">Line</span><span class="w"></span>
+<span class="err">\</span><span class="k">end</span><span class="err">{</span><span class="n">tla</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="k">begin</span><span class="err">{</span><span class="n">tlatex</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="nv">@x</span><span class="err">{</span><span class="w"> </span><span class="n">Line</span><span class="err">}</span><span class="o">%</span><span class="w"></span>
+<span class="err">\</span><span class="nv">@x</span><span class="err">{</span><span class="w"> </span><span class="n">Line</span><span class="err">}</span><span class="o">%</span><span class="w"></span>
+<span class="err">\</span><span class="nv">@x</span><span class="err">{</span><span class="w"> </span><span class="n">Line</span><span class="err">}</span><span class="o">%</span><span class="w"></span>
+<span class="err">\</span><span class="k">end</span><span class="err">{</span><span class="n">tlatex</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="n">centering</span><span class="err">{}\</span><span class="n">caption</span><span class="err">{</span><span class="n">caption</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="k">end</span><span class="err">{</span><span class="n">algorithm</span><span class="err">}</span><span class="w"></span>
 
 
-<span class="x">\subsection{Subsec\label{subsec:subsection}}</span>
+<span class="err">\</span><span class="n">subsection</span><span class="err">{</span><span class="n">Subsec</span><span class="err">\</span><span class="n">label</span><span class="err">{</span><span class="nl">subsec</span><span class="p">:</span><span class="n">subsection</span><span class="err">}}</span><span class="w"></span>
 
-<span class="x">\chapter{Broken Ref Below}</span>
+<span class="err">\</span><span class="n">chapter</span><span class="err">{</span><span class="n">Broken</span><span class="w"> </span><span class="k">Ref</span><span class="w"> </span><span class="n">Below</span><span class="err">}</span><span class="w"></span>
 
-<span class="x">\ref{subsec:subsection} &lt;= incorrectly shows last line number of</span>
-<span class="x">algorithm instead of ``1.1&#39;&#39;.</span>
-<span class="x">\begin{itemize}</span>
-<span class="x">\item If line numbers are omitted (no \textbackslash{}LinesNumbered in Preamble),</span>
-<span class="x">the bug disappears.</span>
-<span class="x">\item If secnumdepth includes subsections, the bug disappears.</span>
-<span class="x">\end{itemize}</span>
+<span class="err">\</span><span class="k">ref</span><span class="err">{</span><span class="nl">subsec</span><span class="p">:</span><span class="n">subsection</span><span class="err">}</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">incorrectly</span><span class="w"> </span><span class="n">shows</span><span class="w"> </span><span class="k">last</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="k">of</span><span class="w"></span>
+<span class="n">algorithm</span><span class="w"> </span><span class="n">instead</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="err">``</span><span class="mf">1.1</span><span class="s1">&#39;&#39;</span><span class="p">.</span><span class="w"></span>
+<span class="err">\</span><span class="k">begin</span><span class="err">{</span><span class="n">itemize</span><span class="err">}</span><span class="w"></span>
+<span class="err">\</span><span class="n">item</span><span class="w"> </span><span class="k">If</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="n">numbers</span><span class="w"> </span><span class="k">are</span><span class="w"> </span><span class="n">omitted</span><span class="w"> </span><span class="p">(</span><span class="k">no</span><span class="w"> </span><span class="err">\</span><span class="n">textbackslash</span><span class="err">{}</span><span class="n">LinesNumbered</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">Preamble</span><span class="p">),</span><span class="w"></span>
+<span class="n">the</span><span class="w"> </span><span class="n">bug</span><span class="w"> </span><span class="n">disappears</span><span class="p">.</span><span class="w"></span>
+<span class="err">\</span><span class="n">item</span><span class="w"> </span><span class="k">If</span><span class="w"> </span><span class="n">secnumdepth</span><span class="w"> </span><span class="n">includes</span><span class="w"> </span><span class="n">subsections</span><span class="p">,</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">bug</span><span class="w"> </span><span class="n">disappears</span><span class="p">.</span><span class="w"></span>
+<span class="err">\</span><span class="k">end</span><span class="err">{</span><span class="n">itemize</span><span class="err">}</span><span class="w"></span>
 
-<span class="x">\end{document}</span>
+<span class="err">\</span><span class="k">end</span><span class="err">{</span><span class="n">document</span><span class="err">}</span><span class="w"></span>
 </pre></div>
             <div>
 </div>

@@ -102,7 +102,7 @@ root@melanogaster:/tmp/# apt-get install gcc-arm-linux-gnueabi u-boot-tools libn
 
 <span class="c1"># Create symlinks to gcc-arm-linux-gnueabi binaries because Makefiles refer to arm-none-linux...</span>
 <span class="c1"># See http://stackoverflow.com/a/13798214 for background info</span>
-root@melanogaster:/tmp/# <span class="k">for</span> f in /usr/bin/arm-linux-gnueabi-*<span class="p">;</span> <span class="k">do</span> <span class="nb">echo</span> <span class="nv">$f</span> <span class="o">&amp;&amp;</span> <span class="nv">BASE</span><span class="o">=</span><span class="sb">`</span>basename <span class="nv">$f</span><span class="sb">`</span> <span class="o">&amp;&amp;</span> ln -s <span class="nv">$f</span> /usr/local/bin/<span class="si">${</span><span class="nv">BASE</span><span class="p">/arm-linux/arm-none-linux</span><span class="si">}</span><span class="p">;</span> <span class="k">done</span>
+root@melanogaster:/tmp/# <span class="k">for</span> f <span class="k">in</span> /usr/bin/arm-linux-gnueabi-*<span class="p">;</span> <span class="k">do</span> <span class="nb">echo</span> <span class="nv">$f</span> <span class="o">&amp;&amp;</span> <span class="nv">BASE</span><span class="o">=</span><span class="sb">`</span>basename <span class="nv">$f</span><span class="sb">`</span> <span class="o">&amp;&amp;</span> ln -s <span class="nv">$f</span> /usr/local/bin/<span class="si">${</span><span class="nv">BASE</span><span class="p">/arm-linux/arm-none-linux</span><span class="si">}</span><span class="p">;</span> <span class="k">done</span>
 
 root@melanogaster:/tmp/TIZEN/build# make nx300_config <span class="o">&amp;&amp;</span> make
 <span class="o">[</span>...<span class="o">]</span>

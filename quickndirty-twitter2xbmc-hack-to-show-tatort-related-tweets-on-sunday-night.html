@@ -100,16 +100,16 @@ wget http://www.floodgap.com/software/ttytter/ttytter.txt -O /usr/local/bin/ttyt
 
 
 <p>Create the following script:</p>
-<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre> 1
- 2
- 3
- 4
- 5
- 6
- 7
- 8
- 9
-10</pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
 
 <span class="c1"># Get list of search result</span>
 <span class="nv">TWEET</span><span class="o">=</span><span class="sb">`</span>ttytter -runcommand<span class="o">=</span><span class="s2">&quot;/search #tatort&quot;</span><span class="p">|</span> tail -1 <span class="p">|</span> python -c <span class="s1">&#39;import json,sys; print json.dumps(sys.stdin.read())&#39;</span><span class="sb">`</span>

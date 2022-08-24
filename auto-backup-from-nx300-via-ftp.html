@@ -106,29 +106,29 @@
 </li>
 <li>
 <p>Create the wpa_supplicant.conf file in /mnt/mmc/:</p>
-<div class="highlight"><pre><span></span>nx300:/mnt/mmc# cat /tmp/wpa_supplicant.conf 
-ctrl_interface=DIR=/var/run/wifi
-device_name=NX300-CAMERA
-manufacturer=SAMSUNG
-model_name=NX300
-model_number=RAE011112-00CS
-serial_number=XXXXXXXXXX
-config_methods=physical_display virtual_push_button keypad
-country=NL
+<div class="highlight"><pre><span></span><span class="n">nx300</span><span class="p">:</span><span class="o">/</span><span class="n">mnt</span><span class="o">/</span><span class="n">mmc</span><span class="c1"># cat /tmp/wpa_supplicant.conf </span>
+<span class="n">ctrl_interface</span><span class="o">=</span><span class="n">DIR</span><span class="o">=/</span><span class="k">var</span><span class="o">/</span><span class="n">run</span><span class="o">/</span><span class="n">wifi</span>
+<span class="n">device_name</span><span class="o">=</span><span class="n">NX300</span><span class="o">-</span><span class="n">CAMERA</span>
+<span class="n">manufacturer</span><span class="o">=</span><span class="n">SAMSUNG</span>
+<span class="n">model_name</span><span class="o">=</span><span class="n">NX300</span>
+<span class="n">model_number</span><span class="o">=</span><span class="n">RAE011112</span><span class="o">-</span><span class="mi">00</span><span class="n">CS</span>
+<span class="n">serial_number</span><span class="o">=</span><span class="n">XXXXXXXXXX</span>
+<span class="n">config_methods</span><span class="o">=</span><span class="n">physical_display</span> <span class="n">virtual_push_button</span> <span class="n">keypad</span>
+<span class="n">country</span><span class="o">=</span><span class="n">NL</span>
 </pre></div>
 
 
 </li>
 <li>
 <p>Append the following to autoexec.sh</p>
-<div class="highlight"><pre><span></span># Always on wifi
-cp /mnt/mmc/wpa_supplicant.conf /tmp/
-/usr/bin/wlan.sh start NL 0x8210 &gt;&gt; /mnt/mmc/wifi.log 2&gt;&amp;1
-/usr/sbin/connmand -W nl80211 -r
-/usr/sbin/net-config 
-sleep 2
-#dbus-send --system --type=method_call --print-reply --dest=net.connman / net.connman.Manager.GetServices|grep service &gt;&gt; /mnt/mmc/wifi.log 2&gt;&amp;1 
-dbus-send --system --type=method_call --print-reply --dest=net.connman /net/connman/service/wifi_a0219572b25b_7777772e6c656d6d737465722e6465_managed_psk net.connman.Service.Connect &gt;&gt; /mnt/mmc/wifi.log 2&gt;&amp;1
+<div class="highlight"><pre><span></span># <span class="nv">Always</span> <span class="nv">on</span> <span class="nv">wifi</span>
+<span class="nv">cp</span> <span class="o">/</span><span class="nv">mnt</span><span class="o">/</span><span class="nv">mmc</span><span class="o">/</span><span class="nv">wpa_supplicant</span>.<span class="nv">conf</span> <span class="o">/</span><span class="nv">tmp</span><span class="o">/</span>
+<span class="o">/</span><span class="nv">usr</span><span class="o">/</span><span class="nv">bin</span><span class="o">/</span><span class="nv">wlan</span>.<span class="nv">sh</span> <span class="nv">start</span> <span class="nv">NL</span> <span class="mi">0</span><span class="nv">x8210</span> <span class="o">&gt;&gt;</span> <span class="o">/</span><span class="nv">mnt</span><span class="o">/</span><span class="nv">mmc</span><span class="o">/</span><span class="nv">wifi</span>.<span class="nv">log</span> <span class="mi">2</span><span class="o">&gt;&amp;</span><span class="mi">1</span>
+<span class="o">/</span><span class="nv">usr</span><span class="o">/</span><span class="nv">sbin</span><span class="o">/</span><span class="nv">connmand</span> <span class="o">-</span><span class="nv">W</span> <span class="nv">nl80211</span> <span class="o">-</span><span class="nv">r</span>
+<span class="o">/</span><span class="nv">usr</span><span class="o">/</span><span class="nv">sbin</span><span class="o">/</span><span class="nv">net</span><span class="o">-</span><span class="nv">config</span> 
+<span class="nv">sleep</span> <span class="mi">2</span>
+#<span class="nv">dbus</span><span class="o">-</span><span class="k">send</span> <span class="o">--</span><span class="nv">system</span> <span class="o">--</span><span class="nv">type</span><span class="o">=</span><span class="nv">method_call</span> <span class="o">--</span><span class="nv">print</span><span class="o">-</span><span class="nv">reply</span> <span class="o">--</span><span class="nv">dest</span><span class="o">=</span><span class="nv">net</span>.<span class="nv">connman</span> <span class="o">/</span> <span class="nv">net</span>.<span class="nv">connman</span>.<span class="nv">Manager</span>.<span class="nv">GetServices</span><span class="o">|</span><span class="nv">grep</span> <span class="nv">service</span> <span class="o">&gt;&gt;</span> <span class="o">/</span><span class="nv">mnt</span><span class="o">/</span><span class="nv">mmc</span><span class="o">/</span><span class="nv">wifi</span>.<span class="nv">log</span> <span class="mi">2</span><span class="o">&gt;&amp;</span><span class="mi">1</span> 
+<span class="nv">dbus</span><span class="o">-</span><span class="k">send</span> <span class="o">--</span><span class="nv">system</span> <span class="o">--</span><span class="nv">type</span><span class="o">=</span><span class="nv">method_call</span> <span class="o">--</span><span class="nv">print</span><span class="o">-</span><span class="nv">reply</span> <span class="o">--</span><span class="nv">dest</span><span class="o">=</span><span class="nv">net</span>.<span class="nv">connman</span> <span class="o">/</span><span class="nv">net</span><span class="o">/</span><span class="nv">connman</span><span class="o">/</span><span class="nv">service</span><span class="o">/</span><span class="nv">wifi_a0219572b25b_7777772e6c656d6d737465722e6465_managed_psk</span> <span class="nv">net</span>.<span class="nv">connman</span>.<span class="nv">Service</span>.<span class="k">Connect</span> <span class="o">&gt;&gt;</span> <span class="o">/</span><span class="nv">mnt</span><span class="o">/</span><span class="nv">mmc</span><span class="o">/</span><span class="nv">wifi</span>.<span class="nv">log</span> <span class="mi">2</span><span class="o">&gt;&amp;</span><span class="mi">1</span>
 </pre></div>
 
 
@@ -158,19 +158,19 @@ echo &quot;21 stream tcp nowait root ftpd /usr/sbin/ftpd /mnt/mmc/DCIM/&quot; &g
 </li>
 <li>
 <p>If you additionally want to only mirror files that are newer than a sentinel file (e.g. because you might want to be allowed to delete files locally without re-mirroring the file again), run:</p>
-<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre> 1
- 2
- 3
- 4
- 5
- 6
- 7
- 8
- 9
-10
-11
-12
-13</pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
 <span class="c1">##</span>
 <span class="c1">## Mirrors files from the nx300 samsung camera to the local machine. The set of files mirrored is the subset of files newer than the given sentinel.</span>
 <span class="c1">##</span>
@@ -209,21 +209,21 @@ cp -a 100PHOTO/<span class="sb">`</span>ls -tp 100PHOTO/ <span class="p">|</span
 </li>
 <li>
 <p>Start /mnt/mmc/mirror.sh via /mnt/mmc/autoexec.sh</p>
-<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre> 1
- 2
- 3
- 4
- 5
- 6
- 7
- 8
- 9
-10
-11
-12
-13
-14
-15</pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/sh</span>
+<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/sh</span>
 
 <span class="c1">## make sure to find libinotify in current directory            </span>
 <span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>/mnt/mmc/:<span class="nv">$LD_LIBRARY_PATH</span>
@@ -257,36 +257,36 @@ cp -a 100PHOTO/<span class="sb">`</span>ls -tp 100PHOTO/ <span class="p">|</span
 </li>
 <li>
 <p>The final autoexe.sh looks like:</p>
-<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre> 1
- 2
- 3
- 4
- 5
- 6
- 7
- 8
- 9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30</pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/sh</span>
+<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span></pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/sh</span>
 
 <span class="nv">TARGET</span><span class="o">=</span>strawberry
 
@@ -315,7 +315,7 @@ dbus-send --system --type<span class="o">=</span>method_call --print-reply --des
 /mnt/mmc/mirror.sh &gt; /mnt/mmc/mirror.log <span class="p">&amp;</span> <span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
 
 <span class="c1"># copy any file the mirror.sh script might have missed in previous runs</span>
-<span class="k">for</span> f in /mnt/mmc/DCIM/100PHOTO/*.JPG<span class="p">;</span> <span class="k">do</span> <span class="nv">file</span><span class="o">=</span><span class="sb">`</span>basename <span class="nv">$f</span><span class="sb">`</span> <span class="o">&amp;&amp;</span> ftpput <span class="nv">$TARGET</span> incoming/<span class="nv">$file</span> <span class="nv">$f</span> <span class="o">&amp;&amp;</span> rm <span class="nv">$f</span><span class="p">;</span> <span class="k">done</span>
+<span class="k">for</span> f <span class="k">in</span> /mnt/mmc/DCIM/100PHOTO/*.JPG<span class="p">;</span> <span class="k">do</span> <span class="nv">file</span><span class="o">=</span><span class="sb">`</span>basename <span class="nv">$f</span><span class="sb">`</span> <span class="o">&amp;&amp;</span> ftpput <span class="nv">$TARGET</span> incoming/<span class="nv">$file</span> <span class="nv">$f</span> <span class="o">&amp;&amp;</span> rm <span class="nv">$f</span><span class="p">;</span> <span class="k">done</span>
 </pre></div>
 </td></tr></table>
 

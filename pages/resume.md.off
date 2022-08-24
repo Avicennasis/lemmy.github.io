@@ -1,15 +1,20 @@
 title: resume
 
-résumé
-======
 
-Markus Alexander Kuppe [(resume-2018@lemmster.de)](mailto:resume-2018@lemmster.de)
+Markus Alexander Kuppe [(resume-2020@lemmster.de)](mailto:resume-2020@lemmster.de)
 
 experience
 ----------
+*   **Microsoft Research** (Redmond)
+
+    Principal Research Software Development Engineer, July, 2018 - Present
+
+    -   Member of [Research in Software Engineering (RiSE)](https://www.microsoft.com/en-us/research/group/research-software-engineering-rise/)
+    -   TLA+ project [(http://s.lemmster.de/msr)](http://s.lemmster.de/msr)
+
 *   **Microsoft Research** (Germany)
 
-    Principal Software Development Engineer, Feb, 2015 - Present
+    Principal Software Development Engineer, Feb, 2015 - July, 2018
 
     -   TLA+ project [(http://s.lemmster.de/msr)](http://s.lemmster.de/msr)
 
@@ -110,16 +115,18 @@ education
 
 *   **University of Hamburg** (Hamburg, Germany)
 
-    Master of Science in Computer Science, Oct, 2017
+    Master of Science in Computer Science, Oct, 2017 (part-time student)
 
-   - Complex Distributed Systems, IT-System Architecture (part-time student)
-   - Overall GPA 1.11
+   - Thesis: A Verified and Scalable Hash Table for the TLC Model Checker: Towards an Order of Magnitude Speedup
+     - Advisor: Dr. Leslie Lamport, Dr. Daniel Moldt
+   - Overall GPA 1.11 (Graduated with Honours)
 
 *   **University of Applied Sciences** (Hamburg, Germany)
 
     Bachelor of Science in Computer Science, January, 2007
 
    - Thesis: Component-based software engineering applied to a consolidation using Eclipse
+     - Advisor: Dr. Olaf Zukunft
    - Overall GPA: 2.0
 
 projects
@@ -183,7 +190,7 @@ projects
 talks & publications
 --------------------
 
-[(http://s.lemmster.de/publications)](http://s.lemmster.de/publications)
+[(https://lemmster.de/pages/talks.html)](https://lemmster.de/pages/talks.html)
 
 memberships
 -----------

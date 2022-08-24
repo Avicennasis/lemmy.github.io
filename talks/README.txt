@@ -13,10 +13,10 @@ Jabref
 Generate markdown style output compatible with pelican pages:
 ---------------------------
 
-echo "Title: talks" > ../../blog/content/pages/talks.md 
-&& bibtex2html -unicode -r -d -css /theme/css/main.css -o talks -nodoc personal-plain.bib 
-&& cat talks.html >> ../../blog/content/pages/talks.md 
-&& cp talks_bib.html ../../blog/content/pages/ 
+echo "Title: talks" > ../../blog/content/pages/talks.md \
+&& bibtex2html -unicode -r -d -dl -css /theme/css/main.css -o talks -nodoc personal-plain.bib \
+&& cat talks.html >> ../../blog/content/pages/talks.md \
+&& cp talks_bib.html ../../blog/content/pages/ \
 && rm *.html
 
 Generate bibtex output with (old method, not used anymore):
@@ -25,4 +25,4 @@ Generate bibtex output with (old method, not used anymore):
 bibtex2html -unicode -r -d -css /theme/css/main.css -t publications -o index personal.bib
 
 The -css /theme... links to the pelican static blog css file in the generated output
-
+<b

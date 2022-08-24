@@ -557,4 +557,22 @@ Dies erfordert die Einführung von Fairness-Garantien. Kurzum, im Rahmen eines e
   year         = {2020},
 }
 
+@InProceedings{262190,
+  author    = {Markus A. Kuppe},
+  title     = {Weeks of Debugging Can Save You Hours of TLA+},
+  booktitle = {SREcon20 Americas (SREcon20 Americas)},
+  year      = {2020},
+  month     = dec,
+  publisher = {{USENIX} Association},
+  url       = {https://www.usenix.org/conference/srecon20americas/presentation/kuppe},
+}
+
+@Misc{Kuppe2021a,
+  author       = {Kuppe, Markus A.},
+  title        = {TLA+},
+  howpublished = {Microsoft Internal (RiSE all-hands)},
+  month        = {December},
+  year         = {2020},
+}
+
 @Comment{jabref-meta: databaseType:bibtex;}
