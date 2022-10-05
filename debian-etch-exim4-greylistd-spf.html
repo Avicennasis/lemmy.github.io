@@ -94,7 +94,7 @@
 
             
             <p>Today I've spent some time implementing <a href="http://greylisting.org/">greylisting</a> on our smtp server continuing my endless fight against <a href="http://en.wikipedia.org/wiki/E-mail_spam">UCE (spam)</a>. Setting this up is as easy as running "aptitude install greylistd" and adding to the exim.conf:  </p>
-<div class="highlight"><pre><span></span>defer  
+<div class="highlight"><pre><span></span><code>defer  
 <span class="nv">message</span> <span class="o">=</span> <span class="nv">$sender_host_address</span> is not yet authorized to deliver <span class="se">\ </span> 
 mail from &lt;<span class="nv">$sender_address</span>&gt; to &lt;<span class="nv">$local_part</span>@<span class="nv">$domain</span>&gt;. <span class="se">\ </span> 
 Please try later.  
@@ -115,13 +115,12 @@ Please try later.
 <span class="nv">$sender_address</span> <span class="se">\ </span> 
 <span class="nv">$local_part</span>@<span class="nv">$domain</span><span class="o">}</span><span class="se">\ </span> 
 <span class="o">{</span>5s<span class="o">}{}{</span>false<span class="o">}}</span>
-</pre></div>
-
+</code></pre></div>
 
 <p>But greylisting comes with one drawback that bugs me. It requires senders of legitimate mail to retry after some amount of time. This wouldn't be a problem with sane smtp servers but with potentially misconfigured servers, we can't be sure of it.  </p>
 <p>Therefore I whitelist a broad range of well known smtp servers for which I assume that they will always send legitimate mail. But maintaining a whitelist is tedious and takes a lot of effort (for postfix <a href="http://oc-co.org/p2pwl/">p2pwl</a> exists as a solution). That's why I decided to also whitelist hosts for which a <a href="https://web.archive.org/web/20190225203208/http://www.openspf.org/">SPF</a> check passes. Even though its not yet widely used it reduces the chance to greylist especially big/high traffic smtp servers (I assume that those hosts return a valid SPF record).  </p>
 <p>Unfortunately <a href="http://exim.org/">exim4</a> doesn't come with spf enabled in <a href="http://www.debian.org/News/2007/20070408">debian etch</a> for <a href="http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=377034">various reasons,</a> why it is necessary to do the spf check manually with <a href="http://packages.qa.debian.org/libmail-spf-query-perl">libmail-spf-query-perl</a> which is available via apt. The upstream example which is included doesn't serve this use case though. So I had to create my own:  </p>
-<div class="highlight"><pre><span></span>acl_check_spf:
+<div class="highlight"><pre><span></span><code>acl_check_spf:
 
 accept  
 <span class="nv">message</span> <span class="o">=</span> X-mkce.de-SPF: SPF check succeeded  
@@ -141,8 +140,7 @@ warn
 warn  
 <span class="nv">log_message</span> <span class="o">=</span> <span class="o">[</span>SPF<span class="o">]</span> Unexpected error <span class="k">in</span> SPF check.  
 <span class="nv">condition</span> <span class="o">=</span> <span class="si">${</span><span class="nv">if</span><span class="p"> &gt;{</span><span class="nv">$runrc</span><span class="si">}</span><span class="o">{</span><span class="m">6</span><span class="o">}{</span>yes<span class="o">}{</span>no<span class="o">}}</span>
-</pre></div>
-
+</code></pre></div>
 
 <p>I'll monitor my logfiles closely the next days, but even after a couple of hours the result looks promising.  </p>
 <p>May this piece of information help somebody else. :-)</p>

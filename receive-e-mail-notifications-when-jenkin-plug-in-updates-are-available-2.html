@@ -108,28 +108,27 @@
 </li>
 <li>
 <p>Add an “Execute system Groovy script” build step:</p>
-<div class="highlight"><pre><span></span><span class="c1">// Explicitly checking for updates works only with Jenkins &gt;= 1.501</span>
-<span class="c1">// Not available in LTS release :(</span>
-<span class="c1">//</span>
-<span class="c1">//hudson.model.Hudson.instance.updateCenter.getSiteList().each(</span>
-<span class="c1">// {hudson.model.UpdateSite s -&gt; s.doInvalidateData()</span>
-<span class="c1">//    println(s.isDue())})</span>
-<span class="c1">//hudson.model.Hudson.instance.updateCenter.updateAllSites()</span>
+<div class="highlight"><pre><span></span><code><span class="c1">// Explicitly checking for updates works only with Jenkins &gt;= 1.501</span><span class="w"></span>
+<span class="c1">// Not available in LTS release :(</span><span class="w"></span>
+<span class="c1">//</span><span class="w"></span>
+<span class="c1">//hudson.model.Hudson.instance.updateCenter.getSiteList().each(</span><span class="w"></span>
+<span class="c1">// {hudson.model.UpdateSite s -&gt; s.doInvalidateData()</span><span class="w"></span>
+<span class="c1">//    println(s.isDue())})</span><span class="w"></span>
+<span class="c1">//hudson.model.Hudson.instance.updateCenter.updateAllSites()</span><span class="w"></span>
 
-<span class="kt">def</span> <span class="n">updates</span> <span class="o">=</span> <span class="o">[]</span>
-<span class="n">hudson</span><span class="o">.</span><span class="na">model</span><span class="o">.</span><span class="na">Hudson</span><span class="o">.</span><span class="na">instance</span><span class="o">.</span><span class="na">pluginManager</span><span class="o">.</span><span class="na">plugins</span><span class="o">.</span><span class="na">inject</span><span class="o">(</span><span class="n">updates</span><span class="o">)</span> <span class="o">{</span>
-    <span class="n">List</span> <span class="n">toUpdate</span><span class="o">,</span> <span class="n">p</span> <span class="o">-&gt;</span> <span class="k">if</span><span class="o">(</span><span class="n">p</span><span class="o">.</span><span class="na">hasUpdate</span><span class="o">())</span> <span class="o">{</span>
-     <span class="n">toUpdate</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;${p.longName}/${p.shortName}:${p.version}&quot;</span>
-    <span class="o">}</span>
-    <span class="n">toUpdate</span>
-<span class="o">}.</span><span class="na">inspect</span><span class="o">()</span>
+<span class="kt">def</span><span class="w"> </span><span class="n">updates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[]</span><span class="w"></span>
+<span class="n">hudson</span><span class="o">.</span><span class="na">model</span><span class="o">.</span><span class="na">Hudson</span><span class="o">.</span><span class="na">instance</span><span class="o">.</span><span class="na">pluginManager</span><span class="o">.</span><span class="na">plugins</span><span class="o">.</span><span class="na">inject</span><span class="o">(</span><span class="n">updates</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"></span>
+<span class="w">    </span><span class="n">List</span><span class="w"> </span><span class="n">toUpdate</span><span class="o">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">if</span><span class="o">(</span><span class="n">p</span><span class="o">.</span><span class="na">hasUpdate</span><span class="o">())</span><span class="w"> </span><span class="o">{</span><span class="w"></span>
+<span class="w">     </span><span class="n">toUpdate</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s2">&quot;${p.longName}/${p.shortName}:${p.version}&quot;</span><span class="w"></span>
+<span class="w">    </span><span class="o">}</span><span class="w"></span>
+<span class="w">    </span><span class="n">toUpdate</span><span class="w"></span>
+<span class="o">}.</span><span class="na">inspect</span><span class="o">()</span><span class="w"></span>
 
-<span class="k">if</span><span class="o">(!</span><span class="n">updates</span><span class="o">.</span><span class="na">empty</span><span class="o">)</span> <span class="o">{</span>
-   <span class="n">println</span><span class="o">(</span><span class="n">updates</span><span class="o">)</span>
-   <span class="k">throw</span> <span class="k">new</span> <span class="n">hudson</span><span class="o">.</span><span class="na">AbortException</span><span class="o">(</span><span class="s2">&quot;Found available updates.&quot;</span><span class="o">)</span>
-<span class="o">}</span>
-</pre></div>
-
+<span class="k">if</span><span class="o">(!</span><span class="n">updates</span><span class="o">.</span><span class="na">empty</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"></span>
+<span class="w">   </span><span class="n">println</span><span class="o">(</span><span class="n">updates</span><span class="o">)</span><span class="w"></span>
+<span class="w">   </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">hudson</span><span class="o">.</span><span class="na">AbortException</span><span class="o">(</span><span class="s2">&quot;Found available updates.&quot;</span><span class="o">)</span><span class="w"></span>
+<span class="o">}</span><span class="w"></span>
+</code></pre></div>
 
 </li>
 </ul>

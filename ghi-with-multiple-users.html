@@ -94,11 +94,10 @@
 
             
             <p>I have recently started to use <a href="https://github.com/stephencelis/ghi">ghi</a> - a command line github issues client. Out of the box it only supports a single github account. Personally I like to separate my private from work related coding though. Thus adding two aliases to ~/.bashrc allows me to quickly switch from one account to the other (a task that is really tedious in the browser):</p>
-<div class="highlight"><pre><span></span><span class="c1"># aliases for ghi (github client)</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># aliases for ghi (github client)</span>
 <span class="nb">alias</span> ghi-USER-A<span class="o">=</span><span class="s1">&#39;GHI_TOKEN=&quot;A git oauth token&quot; &amp;&amp; /opt/ghi&#39;</span>
 <span class="nb">alias</span> ghi-USER-B<span class="o">=</span><span class="s1">&#39;GHI_TOKEN=&quot;B git oauth token&quot; &amp;&amp; /opt/ghi&#39;</span>
-</pre></div>
-
+</code></pre></div>
 
 <p>Btw. one gets the hashes from running ghi without GHI_TOKEN set and no [ghi] block in ~/.gitconfig.</p>
             <div>

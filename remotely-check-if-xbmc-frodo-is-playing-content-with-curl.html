@@ -94,11 +94,11 @@
 
             
             <p><a href="http://www.xbmc.org/">XBMC</a> exposes a <a href="http://wiki.xbmc.org/index.php?title=JSON-RPC_API/v4">JSON API</a> that allows you to query its status and remotely control it. I need the API to check if XBMC is currently playing content (manifesting itself in a running player) and if not, automatically shut down the living room pc to save energy. Fortunately, the API comes with the <a href="http://wiki.xbmc.org/index.php?title=JSON-RPC_API/v4#Player.GetActivePlayers">Player.GetActivePlayers</a> call. As the name indicates, it returns the currently active players meaning no players no activity and thus the machine can shut down. Combining curl with a few simple python parsing returns a number for active players.</p>
-<div class="highlight"><pre><span></span>curl -s -u xbmc:xbmc -X POST -H <span class="s2">&quot;Content-Type: application/json&quot;</span> <span class="se">\</span>
+<div class="highlight"><pre><span></span><code>curl -s -u xbmc:xbmc -X POST -H <span class="s2">&quot;Content-Type: application/json&quot;</span> <span class="se">\</span>
 -d <span class="s1">&#39;{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;method&quot;: &quot;Player.GetActivePlayers&quot;, &quot;id&quot;: 1}&#39;</span> <span class="se">\</span>
 http://localhost:8080/jsonrpc <span class="p">|</span> <span class="se">\</span>
 python -c <span class="s1">&#39;import json,sys;obj=json.load(sys.stdin);print len(obj[&quot;result&quot;])&#39;</span>
-</pre></div>
+</code></pre></div>
             <div>
 </div>
 

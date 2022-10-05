@@ -94,7 +94,7 @@
 
             
             <p>Create a wrapper script for tla2tex.TeX (part of tlatools), put it onto $PATH and name it tla2tex.sh:</p>
-<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
 <span class="normal"> 4</span>
@@ -112,7 +112,7 @@
 <span class="normal">16</span>
 <span class="normal">17</span>
 <span class="normal">18</span>
-<span class="normal">19</span></pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
 
 <span class="nv">OUTPUT</span><span class="o">=</span><span class="nv">$1</span>
 <span class="nv">INPUT</span><span class="o">=</span><span class="nv">$2</span>
@@ -131,45 +131,41 @@ java -cp /opt/TLA+Toolbox/plugins/org.lamport.tlatools_1.0.0.*/ tla2tex.TeX -out
 <span class="c1">## comment, the resulting PDF shows a grayish box for each \label iff comment shading is enabled.</span>
 <span class="c1">## The regexp below removes all boxes created by TLA+ line comments with \label{...}.</span>
 cat <span class="si">${</span><span class="nv">OUTPUT</span><span class="p">%.*</span><span class="si">}</span>.tex <span class="p">|</span>perl -0777 -pe <span class="s1">&#39;s/\\\@y\{%\n (\\label\{[:a-zA-Z0-9]+})\n}%/$1/igs&#39;</span> &gt; <span class="nv">$OUTPUT</span>
-</pre></div>
-</td></tr></table>
+</code></pre></div></td></tr></table></div>
 
 <p>Open up LyX and create two new "File Formats" under Tools &gt; Preferences &gt; File Handling &gt; File Formats:</p>
-<div class="highlight"><pre><span></span><span class="n">Format</span><span class="o">:</span> <span class="n">LaTeX</span> <span class="o">(</span><span class="n">tla2tex</span><span class="o">)</span>
-<span class="n">Short</span> <span class="n">name</span><span class="o">:</span> <span class="n">tla2tex</span>
-<span class="n">Extensions</span><span class="o">:</span> <span class="n">tex</span>
+<div class="highlight"><pre><span></span><code><span class="n">Format</span><span class="o">:</span><span class="w"> </span><span class="n">LaTeX</span><span class="w"> </span><span class="o">(</span><span class="n">tla2tex</span><span class="o">)</span><span class="w"></span>
+<span class="n">Short</span><span class="w"> </span><span class="n">name</span><span class="o">:</span><span class="w"> </span><span class="n">tla2tex</span><span class="w"></span>
+<span class="n">Extensions</span><span class="o">:</span><span class="w"> </span><span class="n">tex</span><span class="w"></span>
 
-<span class="n">Format</span><span class="o">:</span> <span class="n">PDF</span> <span class="o">(</span><span class="n">tla2tex</span><span class="o">)</span>
-<span class="o">(</span><span class="n">Check</span> <span class="s2">&quot;Document format&quot;</span><span class="o">,</span> <span class="s2">&quot;Show in export menu&quot;</span><span class="o">,</span> <span class="s2">&quot;Vector graphics format&quot;</span><span class="o">)</span>
-<span class="n">Short</span> <span class="n">name</span><span class="o">:</span> <span class="n">pdf4tla2tex</span>
-<span class="n">Extensions</span><span class="o">:</span> <span class="n">pdf</span>
-<span class="n">Shortcut</span><span class="o">:</span> <span class="n">T</span>
-<span class="n">Viewer</span><span class="o">:</span> <span class="n">qpdfview</span> <span class="o">--</span><span class="n">unique</span>
-</pre></div>
-
+<span class="n">Format</span><span class="o">:</span><span class="w"> </span><span class="n">PDF</span><span class="w"> </span><span class="o">(</span><span class="n">tla2tex</span><span class="o">)</span><span class="w"></span>
+<span class="o">(</span><span class="n">Check</span><span class="w"> </span><span class="s2">&quot;Document format&quot;</span><span class="o">,</span><span class="w"> </span><span class="s2">&quot;Show in export menu&quot;</span><span class="o">,</span><span class="w"> </span><span class="s2">&quot;Vector graphics format&quot;</span><span class="o">)</span><span class="w"></span>
+<span class="n">Short</span><span class="w"> </span><span class="n">name</span><span class="o">:</span><span class="w"> </span><span class="n">pdf4tla2tex</span><span class="w"></span>
+<span class="n">Extensions</span><span class="o">:</span><span class="w"> </span><span class="n">pdf</span><span class="w"></span>
+<span class="n">Shortcut</span><span class="o">:</span><span class="w"> </span><span class="n">T</span><span class="w"></span>
+<span class="n">Viewer</span><span class="o">:</span><span class="w"> </span><span class="n">qpdfview</span><span class="w"> </span><span class="o">--</span><span class="n">unique</span><span class="w"></span>
+</code></pre></div>
 
 <p>Also create two new LyX "Converters" under Tools &gt; Preferences &gt; File Handling &gt; Converters:</p>
-<div class="highlight"><pre><span></span><span class="n">From</span><span class="o">/</span><span class="n">To</span><span class="o">:</span> <span class="n">LaTeX</span> <span class="p">(</span><span class="n">plain</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LaTeX</span> <span class="p">(</span><span class="n">tla2tex</span><span class="p">)</span>
-<span class="n">Converter</span><span class="o">:</span> <span class="n">tla2tex</span><span class="p">.</span><span class="n">sh</span> <span class="err">$$</span><span class="n">o</span> <span class="err">$$</span><span class="n">i</span>
+<div class="highlight"><pre><span></span><code><span class="n">From</span><span class="o">/</span><span class="n">To</span><span class="o">:</span><span class="w"> </span><span class="n">LaTeX</span><span class="w"> </span><span class="p">(</span><span class="n">plain</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">LaTeX</span><span class="w"> </span><span class="p">(</span><span class="n">tla2tex</span><span class="p">)</span><span class="w"></span>
+<span class="n">Converter</span><span class="o">:</span><span class="w"> </span><span class="n">tla2tex</span><span class="p">.</span><span class="n">sh</span><span class="w"> </span><span class="err">$$</span><span class="n">o</span><span class="w"> </span><span class="err">$$</span><span class="n">i</span><span class="w"></span>
 
-<span class="n">From</span><span class="o">/</span><span class="n">To</span><span class="o">:</span> <span class="n">LaTeX</span> <span class="p">(</span><span class="n">tla2tex</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PDF</span> <span class="p">(</span><span class="n">tla2tex</span><span class="p">)</span>
-<span class="n">Converter</span><span class="o">:</span> <span class="n">pdflatex</span> <span class="err">$$</span><span class="n">i</span>
-<span class="n">Extra</span> <span class="n">flag</span><span class="o">:</span> <span class="n">latex</span><span class="o">=</span><span class="n">pdflatex</span>
-</pre></div>
-
+<span class="n">From</span><span class="o">/</span><span class="n">To</span><span class="o">:</span><span class="w"> </span><span class="n">LaTeX</span><span class="w"> </span><span class="p">(</span><span class="n">tla2tex</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">PDF</span><span class="w"> </span><span class="p">(</span><span class="n">tla2tex</span><span class="p">)</span><span class="w"></span>
+<span class="n">Converter</span><span class="o">:</span><span class="w"> </span><span class="n">pdflatex</span><span class="w"> </span><span class="err">$$</span><span class="n">i</span><span class="w"></span>
+<span class="n">Extra</span><span class="w"> </span><span class="n">flag</span><span class="o">:</span><span class="w"> </span><span class="n">latex</span><span class="o">=</span><span class="n">pdflatex</span><span class="w"></span>
+</code></pre></div>
 
 <p>Afterwards run Tools &gt; reconfigure and restart LyX. TLA+ statements can then be included in LyX documents
 inside LyX's <a href="https://wiki.lyx.org/FAQ/ERT"><img alt="\ERT" src="https://wiki.lyx.org/FAQ/ERT"></a> within a "tla" or "pcal"
 environment provided the document's LaTeX preamble declares a \usepackage{tlatex} as explained in the 
 <a href="https://github.com/tlaplus/tlaplus/blob/master/tlatools/src/tla2tex/texinfo.txt"><img alt="tla2tex help" src="https://github.com/tlaplus/tlaplus/blob/master/tlatools/src/tla2tex/texinfo.txt"></a> and be exported via File &gt; Export &gt; PDF (tla2tex):</p>
-<div class="highlight"><pre><span></span><span class="err">\</span><span class="k">begin</span><span class="err">{</span><span class="n">tla</span><span class="err">}</span><span class="w"></span>
+<div class="highlight"><pre><span></span><code><span class="err">\</span><span class="k">begin</span><span class="err">{</span><span class="n">tla</span><span class="err">}</span><span class="w"></span>
 <span class="p">(</span><span class="o">***********************************************</span><span class="p">)</span><span class="w"></span>
 <span class="p">(</span><span class="o">*</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">standard</span><span class="w"> </span><span class="n">definition</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">spec</span><span class="p">.</span><span class="w">              </span><span class="o">*</span><span class="p">)</span><span class="w"></span>
 <span class="p">(</span><span class="o">***********************************************</span><span class="p">)</span><span class="w"></span>
 <span class="n">Spec</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Init</span><span class="w"> </span><span class="o">/</span><span class="err">\</span><span class="w"> </span><span class="err">[]</span><span class="o">[</span><span class="n">Next</span><span class="o">]</span><span class="n">_vars</span><span class="w"> </span><span class="o">/</span><span class="err">\</span><span class="w"> </span><span class="n">WF_vars</span><span class="p">(</span><span class="k">Next</span><span class="p">)</span><span class="w"></span>
 <span class="err">\</span><span class="k">end</span><span class="err">{</span><span class="n">tla</span><span class="err">}</span><span class="w"></span>
-</pre></div>
-
+</code></pre></div>
 
 <p>Ideally, the excerpts were sourced from the .tla file directly so that one wouldn't need to copy&amp;paste
 parts of a specification into the .tex document. Someone might want to look into This. The <a href="https://www.ctan.org/pkg/catchfilebetweentags">![catchfilebetweentags]
@@ -179,7 +175,7 @@ parts of a specification into the .tex document. Someone might want to look into
 If secnumdepth is set to be lower than the label'ed section/subsection, the \ref fails to show the number of the parent secton if
 interleaved with a TLA+/PlusCal algorithm. Instead, it shows the last line number of the interleaved algorithm. If anybody cares
 about it, the .tex below reproduces it.</p>
-<div class="highlight"><pre><span></span><span class="err">\</span><span class="n">batchmode</span><span class="w"></span>
+<div class="highlight"><pre><span></span><code><span class="err">\</span><span class="n">batchmode</span><span class="w"></span>
 <span class="err">\</span><span class="n">makeatletter</span><span class="w"></span>
 <span class="err">\</span><span class="n">def</span><span class="err">\</span><span class="k">input</span><span class="nv">@path</span><span class="err">{{</span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">foobar</span><span class="o">/</span><span class="err">}}</span><span class="w"></span>
 <span class="err">\</span><span class="n">makeatother</span><span class="w"></span>
@@ -232,7 +228,7 @@ about it, the .tex below reproduces it.</p>
 <span class="err">\</span><span class="k">end</span><span class="err">{</span><span class="n">itemize</span><span class="err">}</span><span class="w"></span>
 
 <span class="err">\</span><span class="k">end</span><span class="err">{</span><span class="n">document</span><span class="err">}</span><span class="w"></span>
-</pre></div>
+</code></pre></div>
             <div>
 </div>
 

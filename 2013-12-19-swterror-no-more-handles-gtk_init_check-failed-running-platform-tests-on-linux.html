@@ -94,7 +94,7 @@
 
             
             <p>When running platform tests on Linux (and Mac?) one might encounter the following exception:</p>
-<div class="highlight"><pre><span></span>org.eclipse.swt.SWTError: No more handles [gtk_init_check() failed]
+<div class="highlight"><pre><span></span><code>org.eclipse.swt.SWTError: No more handles [gtk_init_check() failed]
 at org.eclipse.swt.SWT.error(SWT.java:4445)
 at org.eclipse.swt.widgets.Display.createDisplay(Display.java:929)
 at org.eclipse.swt.widgets.Display.create(Display.java:913)
@@ -137,8 +137,7 @@ at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:636)
 at org.eclipse.equinox.launcher.Main.basicRun(Main.java:591)
 at org.eclipse.equinox.launcher.Main.run(Main.java:1450)
 at org.eclipse.equinox.launcher.Main.main(Main.java:1426)
-</pre></div>
-
+</code></pre></div>
 
 <p>The underlying cause isn't found in SWT though, but in the .launch configuration's environment setting. In order to run the tests on a dedicated DISPLAY to avoid interferences, tests set the DISPLAY env var explicitly. Thus, an X instance has to be made available. This is easily done by installing Xvfb the <a href="http://en.wikipedia.org/wiki/Xvfb">X virtual frame buffer</a> (e.g. "sudo apt-get install xvfb") and starting it on 1:0 with "Xvfb :1 &amp;". Voilà, this magically increases the number of handles. ;-)</p>
 <p><a href="/uploads/EnvironmentTabEclipseWithDisplay.png"><img alt="Launch config Environment Tab Eclipse with Display" src="/uploads/EnvironmentTabEclipseWithDisplay-300x256.png"></a></p>

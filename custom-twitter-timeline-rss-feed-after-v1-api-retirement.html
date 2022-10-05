@@ -94,15 +94,14 @@
 
             
             <p>So Twitter has decided to retire its v1 API, breaking everybody's timeline rss feeds (which I happened to use for my blog). Fortunately my twitter client (znc on top of bitblee) logs all my tweets to a text file so create my own rss feed is almost trivial (I haven't bothered to correctly link my tweets though. I plan to eventually migrate away from twitter anyway).</p>
-<div class="highlight"><pre><span></span>grep -h <span class="s1">&#39;&lt;markus&gt;&#39;</span> .znc/users/markus/moddata/log/<span class="se">\#</span>twitter_lemmster_*.log <span class="se">\</span>
+<div class="highlight"><pre><span></span><code>grep -h <span class="s1">&#39;&lt;markus&gt;&#39;</span> .znc/users/markus/moddata/log/<span class="se">\#</span>twitter_lemmster_*.log <span class="se">\</span>
 &gt; foo.tmp <span class="o">&amp;&amp;</span> tac foo.tmp <span class="p">|</span> head -3 <span class="p">|</span> sed <span class="s1">&#39;s/&lt;markus&gt; //g&#39;</span> <span class="p">|</span> <span class="se">\</span>
 ~/bin/lines2rss.sh <span class="s1">&#39;tweets&#39;</span> <span class="s1">&#39;http://www.lemmster.de&#39;</span> <span class="s1">&#39;whatever&#39;</span> <span class="se">\</span>
 &gt; /var/www/tweets.xml
-</pre></div>
-
+</code></pre></div>
 
 <p>line2rss.sh:</p>
-<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
 <span class="normal"> 4</span>
@@ -121,7 +120,7 @@
 <span class="normal">17</span>
 <span class="normal">18</span>
 <span class="normal">19</span>
-<span class="normal">20</span></pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
 <span class="nb">echo</span> <span class="s1">&#39;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;&#39;</span>
 <span class="nb">echo</span> <span class="s1">&#39;&lt;rss version=&quot;2.0&quot; xmlns:atom=&quot;http://www.w3.org/2005/Atom&quot; xmlns:dc=&quot;http://purl.org/dc/elements/1.1/&quot;&gt;&#39;</span>
 <span class="nb">echo</span> <span class="s1">&#39;&lt;channel&gt;&lt;title&gt;&#39;</span><span class="nv">$1</span><span class="s1">&#39;&lt;/title&gt;&lt;link&gt;&#39;</span><span class="nv">$2</span><span class="s1">&#39;&lt;/link&gt;&#39;</span>
@@ -141,8 +140,7 @@
 
 <span class="nb">echo</span> <span class="s1">&#39;&lt;/channel&gt;&lt;/rss&gt;&#39;</span>
 <span class="nb">echo</span> <span class="s2">&quot;&quot;</span>
-</pre></div>
-</td></tr></table>
+</code></pre></div></td></tr></table></div>
             <div>
 </div>
 

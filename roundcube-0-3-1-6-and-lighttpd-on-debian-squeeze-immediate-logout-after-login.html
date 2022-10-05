@@ -94,12 +94,11 @@
 
             
             <p>If you experince immediate logouts after successfully loging into roundcube, you have to follow the advice in /usr/share/doc/roundcube-code/NEWS.debian.gz and turn suhosin.session.enrypt off [1]. If you do not want to turn it off globally, it can easily be done for roundcube only:</p>
-<div class="highlight"><pre><span></span>/etc/php5/cgi/conf.d# cat roundcube.ini
+<div class="highlight"><pre><span></span><code>/etc/php5/cgi/conf.d# cat roundcube.ini
 <span class="p">;</span> see /usr/share/doc/roundcube-code/NEWS.debian.gz
 <span class="o">[</span>suhosin<span class="o">]</span>
 suhosin.session.encrypt <span class="o">=</span> off
-</pre></div>
-
+</code></pre></div>
 
 <p>[1] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=549428</p>
             <div>

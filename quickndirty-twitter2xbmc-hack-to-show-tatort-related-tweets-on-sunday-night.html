@@ -94,13 +94,12 @@
 
             
             <p>Download ttytter (command line twitter client):</p>
-<div class="highlight"><pre><span></span># Get recent version of ttytter (old versions fail to auth)
+<div class="highlight"><pre><span></span><code># Get recent version of ttytter (old versions fail to auth)
 wget http://www.floodgap.com/software/ttytter/ttytter.txt -O /usr/local/bin/ttytter &amp;&amp; chmod +x /usr/local/bin/ttytter
-</pre></div>
-
+</code></pre></div>
 
 <p>Create the following script:</p>
-<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
 <span class="normal"> 4</span>
@@ -109,7 +108,7 @@ wget http://www.floodgap.com/software/ttytter/ttytter.txt -O /usr/local/bin/ttyt
 <span class="normal"> 7</span>
 <span class="normal"> 8</span>
 <span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
 
 <span class="c1"># Get list of search result</span>
 <span class="nv">TWEET</span><span class="o">=</span><span class="sb">`</span>ttytter -runcommand<span class="o">=</span><span class="s2">&quot;/search #tatort&quot;</span><span class="p">|</span> tail -1 <span class="p">|</span> python -c <span class="s1">&#39;import json,sys; print json.dumps(sys.stdin.read())&#39;</span><span class="sb">`</span>
@@ -119,8 +118,7 @@ wget http://www.floodgap.com/software/ttytter/ttytter.txt -O /usr/local/bin/ttyt
 
 <span class="c1"># Send request</span>
 curl -u xbmc:xbmc -H <span class="s2">&quot;Accept: application/json&quot;</span> -H <span class="s2">&quot;Content-type: application/json&quot;</span> -X POST --data @/tmp/tmp.json http://localhost:8080/jsonrpc
-</pre></div>
-</td></tr></table>
+</code></pre></div></td></tr></table></div>
 
 <p>Btw. it is trivial to read the currently playing title from xbmc via curl as well to adapt to whatever one watches.</p>
             <div>

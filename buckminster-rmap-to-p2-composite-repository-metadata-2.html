@@ -94,13 +94,12 @@
 
             
             <p>ECF has been using an <a href="http://git.eclipse.org/c/ecf/org.eclipse.ecf.git/tree/releng/org.eclipse.ecf.releng.bm/rmap2b3aggr.xsl">rmap to b3aggr</a> xslt stylesheet for a while now, and today I needed a similar stylesheet to convert to p2 composite repositories (single sourcing repositories feed from Buckminster to the p2 director). It takes an rmap and spits out composite repository metadata referring to all http:// and ftp:// provider uris in the rmap. For an example check out this <a href="https://raw.github.com/kuppe/epp.packages/master/features/org.eclipse.epp.allpackages.feature/epp.rmap">rmap</a> and the <a href="http://download.vogella.com/p2/M-MASTER-voclipse/workspace/p2repo/">generated metadata</a>. As a generator use</p>
-<div class="highlight"><pre><span></span><span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">&quot;standard&quot;</span><span class="nt">&gt;</span>xsltproc --stringparam timestamp $((`date +%s * 1000)) --stringparam 
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">&quot;standard&quot;</span><span class="nt">&gt;</span>xsltproc --stringparam timestamp $((`date +%s * 1000)) --stringparam 
 repository file:///a/local/p2/repo/ rmap2compositeRepository.xsl my.rmap<span class="nt">&lt;/div&gt;</span>
-</pre></div>
-
+</code></pre></div>
 
 <p>In case anybody else needs it, here is the xslt stylesheet:</p>
-<div class="highlight"><pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
 <span class="k">&lt;xsl:stylesheet</span> <span class="na">version=</span><span class="s">&quot;1.0&quot;</span>
     <span class="na">xmlns:xsl=</span><span class="s">&quot;http://www.w3.org/1999/XSL/Transform&quot;</span>
     <span class="na">xmlns:bm=</span><span class="s">&quot;http://www.eclipse.org/buckminster/RMap-1.0&quot;</span><span class="nt">&gt;</span>
@@ -108,17 +107,17 @@ repository file:///a/local/p2/repo/ rmap2compositeRepository.xsl my.rmap<span cl
 
     <span class="k">&lt;xsl:strip-space</span> <span class="na">elements=</span><span class="s">&quot;*&quot;</span><span class="nt">/&gt;</span>
 
-    <span class="c">&lt;!-- overwrite via parameters --&gt;</span>
+    <span class="cm">&lt;!-- overwrite via parameters --&gt;</span>
     <span class="k">&lt;xsl:param</span> <span class="na">name=</span><span class="s">&quot;repository&quot;</span><span class="nt">&gt;</span>file:///dev/null<span class="k">&lt;/xsl:param&gt;</span>
     <span class="k">&lt;xsl:param</span> <span class="na">name=</span><span class="s">&quot;title&quot;</span><span class="nt">&gt;</span>vogella Packages Repository<span class="k">&lt;/xsl:param&gt;</span>
     <span class="k">&lt;xsl:param</span> <span class="na">name=</span><span class="s">&quot;timestamp&quot;</span><span class="nt">&gt;</span>13691573970000<span class="k">&lt;/xsl:param&gt;</span>
     <span class="k">&lt;xsl:param</span> <span class="na">name=</span><span class="s">&quot;type&quot;</span><span class="nt">&gt;</span>org.eclipse.equinox.internal.p2.artifact.repository.CompositeArtifactRepository<span class="k">&lt;/xsl:param&gt;</span>
 
     <span class="k">&lt;xsl:template</span> <span class="na">match=</span><span class="s">&quot;bm:provider&quot;</span><span class="nt">&gt;</span>
-        <span class="c">&lt;!-- only accept public http|ftp repositories --&gt;</span>
+        <span class="cm">&lt;!-- only accept public http|ftp repositories --&gt;</span>
         <span class="k">&lt;xsl:if</span> <span class="na">test=</span><span class="s">&quot;starts-with(bm:uri/@format, &#39;http://&#39;) or starts-with(bm:uri/@format, &#39;ftp://&#39;)&quot;</span><span class="nt">&gt;</span>
 
-                <span class="c">&lt;!-- remove dangling ?importType=binary --&gt;</span>
+                <span class="cm">&lt;!-- remove dangling ?importType=binary --&gt;</span>
                 <span class="k">&lt;xsl:choose</span><span class="nt">&gt;</span>
                         <span class="k">&lt;xsl:when</span> <span class="na">test=</span><span class="s">&quot;contains(bm:uri/@format, &#39;?importType=binary&#39;)&quot;</span><span class="nt">&gt;</span>
                             <span class="nt">&lt;child</span> <span class="na">location=</span><span class="s">&quot;{substring-before(bm:uri/@format, &#39;?importType=binary&#39;)}&quot;</span><span class="nt">/&gt;</span>
@@ -140,7 +139,7 @@ repository file:///a/local/p2/repo/ rmap2compositeRepository.xsl my.rmap<span cl
               <span class="nt">&lt;/properties&gt;</span>
               <span class="nt">&lt;children&gt;</span>
                 <span class="nt">&lt;child</span> <span class="na">location=</span><span class="s">&#39;{$repository}&#39;</span><span class="nt">/&gt;</span>
-                <span class="c">&lt;!-- match all the child nodes of the template match=/ node --&gt;</span>
+                <span class="cm">&lt;!-- match all the child nodes of the template match=/ node --&gt;</span>
                 <span class="k">&lt;xsl:apply-templates</span><span class="nt">/&gt;</span>
               <span class="nt">&lt;/children&gt;</span>
             <span class="nt">&lt;/repository&gt;</span>
@@ -148,7 +147,7 @@ repository file:///a/local/p2/repo/ rmap2compositeRepository.xsl my.rmap<span cl
     <span class="k">&lt;/xsl:template&gt;</span>
 
 <span class="k">&lt;/xsl:stylesheet&gt;</span>
-</pre></div>
+</code></pre></div>
             <div>
 </div>
 

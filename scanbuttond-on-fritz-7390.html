@@ -94,7 +94,7 @@
 
             
             <p>A recent <a href="https://github.com/olistudent/freetz/commit/ac4707b3c543a211c94fb0cf1965cd94c11a20d2">commit</a> integrates my pull request to incorporate <a href="http://scanbuttond.sourceforge.net/">scanbuttond</a> into <a href="http://freetz.org/">freetz</a>, a custom firmware for Fritz Box 7390. scanbuttond's job description is, to trigger a script whenever a button is pressed on a scanner. This is all I need in order to turn my 7390 and an old (three button) USB scanner into an always on snail mail to email converter (think paperless office). Once a freetz image with scanbuttond &amp; sane for your scanner model has been backed, “sane-find-scanner” is uncommented in the upper box on the <a href="http://fritz.box:81/cgi-bin/conf/scanbuttond">freetz webfrontend</a>. The script below is pasted into the lower “Script for button” box (adapt the email addresses EMAIL_* accordingly). If you find that you cannot paste it directly, insert the script into /mod/etc/conf/scanbuttond.cfg via ssh/telnet.</p>
-<table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
 <span class="normal"> 4</span>
@@ -187,7 +187,7 @@
 <span class="normal">91</span>
 <span class="normal">92</span>
 <span class="normal">93</span>
-<span class="normal">94</span></pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="ch">#!/bin/sh</span>
+<span class="normal">94</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/sh</span>
 
 <span class="nv">TMPFILE</span><span class="o">=</span><span class="s2">&quot;scan.pnm&quot;</span>
 <span class="nv">LOCKFILE</span><span class="o">=</span><span class="s2">&quot;/var/media/ftp/tmp/copy.lock&quot;</span>
@@ -281,16 +281,15 @@
                 <span class="nb">test</span> -d /var/media/ftp/tmp/scans/ <span class="o">&amp;&amp;</span> rm -rf /var/media/ftp/tmp/scans/
                 <span class="p">;;</span>
 <span class="k">esac</span>
-</pre></div>
-</td></tr></table>
+</code></pre></div></td></tr></table></div>
 
 <p>The following finite state machine/automata shows how the buttons are programmed:</p>
 <p><a href="http://www.lemmster.de/uploads/scanbuttond.png"><img alt="scanbuttond" src="http://www.lemmster.de/uploads/scanbuttond.png"></a></p>
 <p>If you occasionally find yourself forgetting to press the end button (#3) after the last page has been scanned, using cron to periodically check for stale tmp/ folders does the job for you. Assuming crond is part of your freetz image, just add a the following line on the <a href="http://fritz.box:81/cgi-bin/file/mod/crontab">crond webfrontend</a>.</p>
-<div class="highlight"><pre><span></span><span class="o">*/</span><span class="mi">45</span> <span class="o">*</span> <span class="o">*</span> <span class="o">*</span> <span class="o">*</span> <span class="k">if</span> <span class="p">[</span> <span class="err">`</span><span class="n">find</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">media</span><span class="o">/</span><span class="n">ftp</span><span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">scans</span><span class="o">/</span> \
-  <span class="o">-</span><span class="n">iname</span> <span class="o">*.</span><span class="n">pnm</span> <span class="o">-</span><span class="n">type</span> <span class="n">f</span> <span class="o">-</span><span class="n">mmin</span> <span class="o">+</span><span class="mi">15</span>  <span class="mi">2</span><span class="o">&gt;/</span><span class="n">dev</span><span class="o">/</span><span class="nb nb-Type">null</span> <span class="o">|</span> <span class="n">wc</span> <span class="o">-</span><span class="n">l</span><span class="err">`</span> <span class="o">-</span><span class="n">gt</span> <span class="mi">0</span> <span class="p">];</span> \
-  <span class="n">then</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">mod</span><span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">scanbuttond</span><span class="o">/</span><span class="n">buttonpressed</span><span class="o">.</span><span class="n">sh</span> <span class="mi">3</span><span class="p">;</span> <span class="n">fi</span>
-</pre></div>
+<div class="highlight"><pre><span></span><code><span class="o">*/</span><span class="mi">45</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="err">`</span><span class="n">find</span><span class="w"> </span><span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">media</span><span class="o">/</span><span class="n">ftp</span><span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">scans</span><span class="o">/</span><span class="w"> </span>\<span class="w"></span>
+<span class="w">  </span><span class="o">-</span><span class="n">iname</span><span class="w"> </span><span class="o">*.</span><span class="n">pnm</span><span class="w"> </span><span class="o">-</span><span class="n">type</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">-</span><span class="n">mmin</span><span class="w"> </span><span class="o">+</span><span class="mi">15</span><span class="w">  </span><span class="mi">2</span><span class="o">&gt;/</span><span class="n">dev</span><span class="o">/</span><span class="nb nb-Type">null</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">wc</span><span class="w"> </span><span class="o">-</span><span class="n">l</span><span class="err">`</span><span class="w"> </span><span class="o">-</span><span class="n">gt</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">];</span><span class="w"> </span>\<span class="w"></span>
+<span class="w">  </span><span class="n">then</span><span class="w"> </span><span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">mod</span><span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">scanbuttond</span><span class="o">/</span><span class="n">buttonpressed</span><span class="o">.</span><span class="n">sh</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">fi</span><span class="w"></span>
+</code></pre></div>
             <div>
 </div>
 

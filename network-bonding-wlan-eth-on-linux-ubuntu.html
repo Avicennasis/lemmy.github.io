@@ -95,7 +95,7 @@
             
             <p>When we moved into our new apartment, we renewed all wires which included proper cat7 in all rooms. So lets take advantage of it... :)</p>
 <p>My primary machine is a laptop that I carry around in the house a lot. This breaks open network connections, due to the IP change when NetworkManager switches from the wired interface to the wireless. To not interrupt existing network connections though, it's vital that the machine's IP stays the same regardless of whether it is hooked up with the wired or wireless. This is where network bonding comes into play. It binds both physical devices wlan and eth into a logical one with a single IP address assigned (by remote DHCP). The kernel then takes care of activating the proper device depending on the wired link state (cable connected).</p>
-<div class="highlight"><pre><span></span>apt-get install ifenslave
+<div class="highlight"><pre><span></span><code>apt-get install ifenslave
 
 me@foo:/etc/NetworkManager $ cat NetworkManager.conf
 <span class="o">[</span>main<span class="o">]</span>
@@ -105,11 +105,10 @@ me@foo:/etc/NetworkManager $ cat NetworkManager.conf
 <span class="nv">managed</span><span class="o">=</span><span class="nb">false</span>
 <span class="o">[</span>keyfile<span class="o">]</span>
 unmanaged-devices<span class="o">=</span>mac:00:23:ab:cd:ef:14
-</pre></div>
-
+</code></pre></div>
 
 <p>"unmanaged-devices" tells NetworkManager to leave the bonding device alone and not interfere with it. It refers to the hw address (mac) of the wifi interface.</p>
-<div class="highlight"><pre><span></span>me@foo:/etc/network $ cat interfaces
+<div class="highlight"><pre><span></span><code>me@foo:/etc/network $ cat interfaces
 <span class="c1"># Bonding for eth0 and wlan0 at home</span>
 auto lo
 iface lo inet loopback
@@ -132,12 +131,11 @@ iface bond0 inet dhcp
 bond-mode active-backup
 bond-miimon <span class="m">100</span>
 bond-slaves none
-</pre></div>
-
+</code></pre></div>
 
 <p>Due to issues, wlan0 is brought up via 'ifup wlan0' in /etc/rc.local.
 Happy bonding (state can be observed via (cat /proc/net/bonding/bond0)</p>
-<div class="highlight"><pre><span></span>me@foo:/ $ cat /proc/net/bonding/bond0
+<div class="highlight"><pre><span></span><code>me@foo:/ $ cat /proc/net/bonding/bond0
 Ethernet Channel Bonding Driver: v3.7.1 <span class="o">(</span>April <span class="m">27</span>, <span class="m">2011</span><span class="o">)</span>
 
 Bonding Mode: fault-tolerance <span class="o">(</span>active-backup<span class="o">)</span>
@@ -163,8 +161,7 @@ Duplex: Unknown
 Link Failure Count: <span class="m">0</span>
 Permanent HW addr: <span class="m">00</span>:23:ab:cd:ef:14
 Slave queue ID: <span class="m">0</span>
-</pre></div>
-
+</code></pre></div>
 
 <p>If one happens to install dropbear on Ubuntu 12.10 with an encrypted disk, network is set to come up as part of initramfs (to remotely unlock the disks). This causes ethX to get an IP address long before bonding has a chance to enslave the device. Removing dropbear and manually running "update-initramfs -u" fixed this issue for me.</p>
             <div>

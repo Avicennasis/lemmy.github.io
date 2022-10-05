@@ -94,27 +94,23 @@
 
             
             <p>Command line (Lyx &gt; Markdown)</p>
-<div class="highlight"><pre><span></span><span class="n">lyx</span> <span class="o">--</span><span class="k">export</span> <span class="n">latex</span> <span class="n">file</span><span class="o">.</span><span class="n">lyx</span>
-<span class="n">pandoc</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">wrap</span> <span class="o">-</span><span class="n">f</span> <span class="n">latex</span> <span class="o">-</span><span class="n">t</span> <span class="n">markdown</span> <span class="n">file</span><span class="o">.</span><span class="n">tex</span> <span class="o">&gt;</span> <span class="n">file</span><span class="o">.</span><span class="n">md</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code><span class="n">lyx</span><span class="w"> </span><span class="o">--</span><span class="k">export</span><span class="w"> </span><span class="n">latex</span><span class="w"> </span><span class="n">file</span><span class="o">.</span><span class="n">lyx</span><span class="w"></span>
+<span class="n">pandoc</span><span class="w"> </span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">wrap</span><span class="w"> </span><span class="o">-</span><span class="n">f</span><span class="w"> </span><span class="n">latex</span><span class="w"> </span><span class="o">-</span><span class="n">t</span><span class="w"> </span><span class="n">markdown</span><span class="w"> </span><span class="n">file</span><span class="o">.</span><span class="n">tex</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">file</span><span class="o">.</span><span class="n">md</span><span class="w"></span>
+</code></pre></div>
 
 <p>Command line (Markdown &gt; Lyx)</p>
-<div class="highlight"><pre><span></span>pandoc --no-wrap -f markdown -t latex file.md &gt; file.tex &amp;&amp; tex2lyx
+<div class="highlight"><pre><span></span><code>pandoc --no-wrap -f markdown -t latex file.md &gt; file.tex &amp;&amp; tex2lyx
 file.tex &amp;&amp; lyx file.lyx
-</pre></div>
-
+</code></pre></div>
 
 <p>(--no-wrap makes sure we don't screw up e.g. \hrefs by spanning them
 over multiple lines)</p>
-<div class="highlight"><pre><span></span>sudo apt-get install pandoc lyx
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>sudo apt-get install pandoc lyx
+</code></pre></div>
 
 <p><a href="http://www.lemmster.de/uploads/FileFormats.png"><img alt="FileFormats" src="http://www.lemmster.de/uploads/FileFormats-300x234.png"></a></p>
-<div class="highlight"><pre><span></span>pandoc --no-wrap -f latex -t markdown -o $$o $$i
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>pandoc --no-wrap -f latex -t markdown -o $$o $$i
+</code></pre></div>
 
 <p>(might need extra whitespace at end)</p>
 <p><a href="http://www.lemmster.de/uploads/Converters.png"><img alt="Converters" src="http://www.lemmster.de/uploads/Converters-300x234.png"></a></p>
