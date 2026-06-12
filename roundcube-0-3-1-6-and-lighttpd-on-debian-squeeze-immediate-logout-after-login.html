@@ -13,12 +13,12 @@
 
 <meta property="og:title" content="Roundcube (0.3.1-6) and lighttpd on Debian Squeeze (immediate logout after login) "/>
 <meta property="og:url" content="./roundcube-0-3-1-6-and-lighttpd-on-debian-squeeze-immediate-logout-after-login.html" />
-<meta property="og:description" content="If you experince immediate logouts after successfully loging into roundcube, you have to follow the advice in /usr/share/doc/roundcube-code/NEWS.debian.gz and turn suhosin.session.enrypt off [1]. If you do not want to turn it off globally, it can easily be done for roundcube only: /etc …" />
+<meta property="og:description" content="If you experience immediate logouts after successfully logging into roundcube, you have to follow the advice in /usr/share/doc/roundcube-code/NEWS.debian.gz and turn suhosin.session.encrypt off [1]. If you do not want to turn it off globally, it can easily be done for roundcube only: /etc …" />
 <meta property="og:site_name" content="l e m m s t e r . d e" />
 <meta property="og:article:author" content="Markus A. Kuppe" />
 <meta property="og:article:published_time" content="2013-05-19T14:27:29+02:00" />
 <meta name="twitter:title" content="Roundcube (0.3.1-6) and lighttpd on Debian Squeeze (immediate logout after login) ">
-<meta name="twitter:description" content="If you experince immediate logouts after successfully loging into roundcube, you have to follow the advice in /usr/share/doc/roundcube-code/NEWS.debian.gz and turn suhosin.session.enrypt off [1]. If you do not want to turn it off globally, it can easily be done for roundcube only: /etc …">
+<meta name="twitter:description" content="If you experience immediate logouts after successfully logging into roundcube, you have to follow the advice in /usr/share/doc/roundcube-code/NEWS.debian.gz and turn suhosin.session.encrypt off [1]. If you do not want to turn it off globally, it can easily be done for roundcube only: /etc …">
 
         <title>Roundcube (0.3.1-6) and lighttpd on Debian Squeeze (immediate logout after login)  · l e m m s t e r . d e
 </title>
@@ -93,7 +93,7 @@
         <div class="span8 offset2 article-content">
 
             
-            <p>If you experince immediate logouts after successfully loging into roundcube, you have to follow the advice in /usr/share/doc/roundcube-code/NEWS.debian.gz and turn suhosin.session.enrypt off [1]. If you do not want to turn it off globally, it can easily be done for roundcube only:</p>
+            <p>If you experience immediate logouts after successfully logging into roundcube, you have to follow the advice in /usr/share/doc/roundcube-code/NEWS.debian.gz and turn suhosin.session.encrypt off [1]. If you do not want to turn it off globally, it can easily be done for roundcube only:</p>
 <div class="highlight"><pre><span></span><code>/etc/php5/cgi/conf.d# cat roundcube.ini
 <span class="p">;</span> see /usr/share/doc/roundcube-code/NEWS.debian.gz
 <span class="o">[</span>suhosin<span class="o">]</span>
